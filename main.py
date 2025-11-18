@@ -1,0 +1,26 @@
+from codebase_reader import CodebaseReader
+from llm_integration import LLMIntegration
+from knowledge_extractor import KnowledgeExtractor
+import os
+
+REPO_URL = "https://github.com/coderamp-labs/SakilaProject"
+LOCAL_PATH = "sakila_codebase"
+OUTPUT_JSON = "extracted_knowledge.json"
+
+def main():
+    # Step 1: Clone and ingest codebase
+    reader = CodebaseReader(REPO_URL, LOCAL_PATH)
+    reader.clone_and_ingest()
+
+    # Step 2: Build LLM index
+    llm = LLMIntegration(LOCAL_PATH)
+    index = llm.build_index()
+
+    # Step 3: Extract knowledge
+    extractor = KnowledgeExtractor(index)
+    knowledge = extractor.extract()
+    extractor.save_to_json(knowledge, OUTPUT_JSON)
+    print(f"Knowledge extracted to {OUTPUT_JSON}")
+
+if __name__ == "__main__":
+    main()
