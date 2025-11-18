@@ -1,6 +1,7 @@
 from codebase_reader import CodebaseReader
 from llm_integration import LLMIntegration
 from knowledge_extractor import KnowledgeExtractor
+from utils import save_to_json
 import os
 
 REPO_URL = "https://github.com/coderamp-labs/SakilaProject"
@@ -19,7 +20,7 @@ def main():
     # Step 3: Extract knowledge
     extractor = KnowledgeExtractor(index)
     knowledge = extractor.extract()
-    extractor.save_to_json(knowledge, OUTPUT_JSON)
+    save_to_json(knowledge, OUTPUT_JSON)
     print(f"Knowledge extracted to {OUTPUT_JSON}")
 
 if __name__ == "__main__":
