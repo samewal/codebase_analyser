@@ -1,5 +1,5 @@
 import os
-from gitingest import ingest_repo
+from gitingest import ingest
 
 class CodebaseReader:
     def __init__(self, repo_url, local_path):
@@ -8,4 +8,4 @@ class CodebaseReader:
 
     def clone_and_ingest(self):
         # Clone and ingest the repo using gitingest
-        return ingest_repo(self.repo_url, self.local_path)
+        return ingest(self.repo_url, output=self.local_path)

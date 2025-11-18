@@ -4,7 +4,7 @@ from knowledge_extractor import KnowledgeExtractor
 from utils import save_to_json
 import os
 
-REPO_URL = "https://github.com/coderamp-labs/SakilaProject"
+REPO_URL = "https://github.com/janjakovacevic/SakilaProject"
 LOCAL_PATH = "sakila_codebase"
 OUTPUT_JSON = "extracted_knowledge.json"
 
