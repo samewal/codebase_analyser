@@ -7,5 +7,8 @@ class CodebaseReader:
         self.local_path = local_path
 
     def clone_and_ingest(self):
-        # Clone and ingest the repo using gitingest
-        return ingest(self.repo_url, output=self.local_path)
+        # Set output to a file, and use the real cloned repo dir for LLM
+        output_file = os.path.join(self.local_path, "repo.json")
+        os.makedirs(self.local_path, exist_ok=True)
+        summary, tree, content = ingest(self.repo_url, output=output_file)
+        return output_file

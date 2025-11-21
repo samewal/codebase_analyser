@@ -5,13 +5,13 @@ from utils import save_to_json
 import os
 
 REPO_URL = "https://github.com/janjakovacevic/SakilaProject"
-LOCAL_PATH = "sakila_codebase"
+LOCAL_PATH = "repo"
 OUTPUT_JSON = "extracted_knowledge.json"
 
 def main():
     # Step 1: Clone and ingest codebase
     reader = CodebaseReader(REPO_URL, LOCAL_PATH)
-    reader.clone_and_ingest()
+    ingest_file = reader.clone_and_ingest()
 
     # Step 2: Build LLM index
     llm = LLMIntegration(LOCAL_PATH)
